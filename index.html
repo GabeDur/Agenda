@@ -3,233 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Widget de Pendientes y Citas</title>
+  <meta name="theme-color" content="#2563eb">
+  <title>Mi Agenda</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.png">
   <style>
-    :root {
-      --primary: #2563eb;
-      --primary-light: #dbeafe;
-      --bg: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --dot-color: #ef4444;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background-color: #f1f5f9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 1rem;
-    }
-
-    /* Contenedor principal del Widget */
-    .widget-container {
-      background: var(--bg);
-      width: 100%;
-      max-width: 360px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      padding: 1.25rem;
-      color: var(--text);
-    }
-
-    /* Cabecera del mes */
-    .calendar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .calendar-header h2 {
-      font-size: 1.1rem;
-      text-transform: capitalize;
-    }
-
-    .nav-btn {
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      cursor: pointer;
-      font-weight: bold;
-      color: var(--text);
-      transition: background 0.2s;
-    }
-
-    .nav-btn:hover {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    /* Cuadrícula de días */
-    .weekdays, .days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      gap: 4px;
-    }
-
-    .weekdays {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
-    .day {
-      aspect-ratio: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      border-radius: 8px;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.15s;
-    }
-
-    .day:hover:not(.empty) {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-    }
-
-    .day.today {
-      font-weight: bold;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
-
-    .day.selected {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .day.empty {
-      cursor: default;
-    }
-
-    /* Indicador de actividad */
-    .dot {
-      width: 5px;
-      height: 5px;
-      background-color: var(--dot-color);
-      border-radius: 50%;
-      position: absolute;
-      bottom: 4px;
-    }
-
-    .day.selected .dot {
-      background-color: #ffffff;
-    }
-
-    /* Sección de pendientes y citas */
-    .tasks-section {
-      margin-top: 1.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .tasks-header {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-      color: var(--muted);
-    }
-
-    .task-form {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .task-form input {
-      flex: 1;
-      padding: 0.5rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      outline: none;
-    }
-
-    .task-form input:focus {
-      border-color: var(--primary);
-    }
-
-    .task-form button {
-      background: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 0 0.85rem;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .task-list {
-      list-style: none;
-      max-height: 160px;
-      overflow-y: auto;
-    }
-
-    .task-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.5rem;
-      background: #f8fafc;
-      border-radius: 6px;
-      margin-bottom: 0.4rem;
-      font-size: 0.85rem;
-    }
-
-    .delete-btn {
-      background: none;
-      border: none;
-      color: #ef4444;
-      cursor: pointer;
-      font-size: 0.9rem;
-      padding: 0 4px;
-    }
-
-    .empty-msg {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding: 0.5rem 0;
-    }
+    :root { --primary: #2563eb; --primary-light: #dbeafe; --bg: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --dot-color: #ef4444; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: #f1f5f9; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 1rem; }
+    .widget-container { background: var(--bg); width: 100%; max-width: 400px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); padding: 1.25rem; color: var(--text); margin-top: 1rem; }
+    .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .calendar-header h2 { font-size: 1.1rem; text-transform: capitalize; }
+    .nav-btn { background: none; border: 1px solid var(--border); border-radius: 8px; width: 36px; height: 36px; cursor: pointer; font-weight: bold; color: var(--text); }
+    .weekdays, .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 4px; }
+    .weekdays { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 0.5rem; }
+    .day { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.9rem; border-radius: 8px; cursor: pointer; position: relative; }
+    .day.today { font-weight: bold; color: var(--primary); border: 1px solid var(--primary); }
+    .day.selected { background: var(--primary); color: #ffffff; }
+    .day.empty { cursor: default; }
+    .dot { width: 5px; height: 5px; background-color: var(--dot-color); border-radius: 50%; position: absolute; bottom: 4px; }
+    .day.selected .dot { background-color: #ffffff; }
+    .tasks-section { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .tasks-header { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--muted); }
+    .task-form { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .task-form input { flex: 1; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; outline: none; }
+    .task-form button { background: var(--primary); color: white; border: none; border-radius: 8px; padding: 0 1rem; font-size: 1.2rem; cursor: pointer; }
+    .task-list { list-style: none; max-height: 220px; overflow-y: auto; }
+    .task-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem; background: #f8fafc; border-radius: 6px; margin-bottom: 0.4rem; font-size: 0.9rem; }
+    .delete-btn { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1.1rem; padding: 0 6px; }
+    .empty-msg { text-align: center; font-size: 0.85rem; color: var(--muted); padding: 0.5rem 0; }
   </style>
 </head>
 <body>
-
   <div class="widget-container">
-    <!-- Encabezado -->
     <div class="calendar-header">
       <button class="nav-btn" id="prevMonth">&lt;</button>
       <h2 id="monthYear"></h2>
       <button class="nav-btn" id="nextMonth">&gt;</button>
     </div>
-
-    <!-- Días de la semana -->
     <div class="weekdays">
       <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
     </div>
-
-    <!-- Cuadrícula del mes -->
     <div class="days-grid" id="daysGrid"></div>
-
-    <!-- Lista de actividades -->
     <div class="tasks-section">
       <div class="tasks-header" id="selectedDateLabel">Actividades del día</div>
       <form class="task-form" id="taskForm">
@@ -241,10 +56,12 @@
   </div>
 
   <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+
     let currentDate = new Date();
     let selectedDateKey = formatDateKey(currentDate);
-    
-    // Carga actividades guardadas en el navegador o inicia vacío
     let events = JSON.parse(localStorage.getItem('widgetEvents')) || {};
 
     const monthYearEl = document.getElementById('monthYear');
@@ -261,29 +78,21 @@
     function renderCalendar() {
       const year = currentDate.getFullYear();
       const month = currentDate.getMonth();
-
-      // Título del mes
-      const monthName = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' }).format(currentDate);
-      monthYearEl.textContent = monthName;
-
+      monthYearEl.textContent = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' }).format(currentDate);
       daysGridEl.innerHTML = '';
 
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const todayKey = formatDateKey(new Date());
 
-      // Espacios vacíos antes del primer día
       for (let i = 0; i < firstDay; i++) {
         const emptyDiv = document.createElement('div');
         emptyDiv.classList.add('day', 'empty');
         daysGridEl.appendChild(emptyDiv);
       }
 
-      // Días del mes
       for (let day = 1; day <= daysInMonth; day++) {
-        const dateObj = new Date(year, month, day);
-        const dateKey = formatDateKey(dateObj);
-
+        const dateKey = formatDateKey(new Date(year, month, day));
         const dayEl = document.createElement('div');
         dayEl.classList.add('day');
         dayEl.textContent = day;
@@ -291,7 +100,6 @@
         if (dateKey === todayKey) dayEl.classList.add('today');
         if (dateKey === selectedDateKey) dayEl.classList.add('selected');
 
-        // Punto rojo si hay citas/pendientes ese día
         if (events[dateKey] && events[dateKey].length > 0) {
           const dot = document.createElement('span');
           dot.classList.add('dot');
@@ -303,7 +111,6 @@
           renderCalendar();
           renderTasks();
         });
-
         daysGridEl.appendChild(dayEl);
       }
     }
@@ -312,7 +119,6 @@
       const [y, m, d] = selectedDateKey.split('-');
       selectedDateLabel.textContent = `Agenda: ${d}/${m}/${y}`;
       taskListEl.innerHTML = '';
-
       const dayTasks = events[selectedDateKey] || [];
 
       if (dayTasks.length === 0) {
@@ -323,10 +129,7 @@
       dayTasks.forEach((task, index) => {
         const li = document.createElement('li');
         li.classList.add('task-item');
-        li.innerHTML = `
-          <span>${task}</span>
-          <button class="delete-btn" title="Eliminar">&times;</button>
-        `;
+        li.innerHTML = `<span>${task}</span><button class="delete-btn">&times;</button>`;
         li.querySelector('.delete-btn').addEventListener('click', () => {
           events[selectedDateKey].splice(index, 1);
           if (events[selectedDateKey].length === 0) delete events[selectedDateKey];
@@ -346,7 +149,6 @@
       e.preventDefault();
       const text = taskInput.value.trim();
       if (!text) return;
-
       if (!events[selectedDateKey]) events[selectedDateKey] = [];
       events[selectedDateKey].push(text);
       taskInput.value = '';
@@ -363,7 +165,6 @@
       renderCalendar();
     });
 
-    // Inicializar
     renderCalendar();
     renderTasks();
   </script>
